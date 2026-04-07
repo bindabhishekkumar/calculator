@@ -1,0 +1,128 @@
+/* calculator.css - Modern dark theme calculator */
+
+.calculator {
+  max-width: 350px;
+  margin: 50px auto;
+  background: linear-gradient(145deg, #1a1a1a, #2d2d2d);
+  border-radius: 25px;
+  padding: 25px;
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.3),
+    0 0 20px rgba(0, 255, 255, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.display {
+  background: rgba(0, 0, 0, 0.75);
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 20px;
+  text-align: right;
+  min-height: 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.display-input {
+  font-size: 1.8rem;
+  color: #00ffff;
+  font-family: 'Courier New', monospace;
+  min-height: 30px;
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+  letter-spacing: 1px;
+}
+
+.display-result {
+  font-size: 1.2rem;
+  color: #ffffff80;
+  font-family: 'Courier New', monospace;
+  min-height: 20px;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.button-row {
+  display: contents;
+}
+
+.btn {
+  height: 65px;
+  border: none;
+  border-radius: 18px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.btn:active {
+  transform: scale(0.95);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.btn:hover::before {
+  left: 100%;
+}
+
+.number {
+  background: linear-gradient(145deg, #4a4a4a, #3a3a3a);
+  color: white;
+}
+
+.operator {
+  background: linear-gradient(145deg, #ff6b35, #f7931e);
+  color: white;
+}
+
+.operator:hover {
+  background: linear-gradient(145deg, #ff8e5e, #f9a825);
+  box-shadow: 0 4px 20px rgba(255, 107, 53, 0.4);
+}
+
+.equals {
+  background: linear-gradient(145deg, #00ffff, #0099cc);
+  color: #000;
+  font-weight: bolder;
+}
+
+.equals:hover {
+  background: linear-gradient(145deg, #33ffff, #00aaff);
+  box-shadow: 0 4px 20px rgba(0, 255, 255, 0.5);
+}
+
+@media (max-width: 480px) {
+  .calculator {
+    margin: 20px;
+    padding: 20px;
+  }
+  
+  .btn {
+    height: 55px;
+    font-size: 1.3rem;
+  }
+}
+
